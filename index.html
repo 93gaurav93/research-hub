@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Research Hub</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0e14; --bg2:#0d1119; --bar:rgba(12,16,23,.82);
+  --surface:#121923; --surface-2:#18212e; --surface-3:#1d2735;
+  --border:#283244; --border-2:#394a62;
+  --text:#e7eaf0; --muted:#95a3b6; --faint:#6b7889;
+  --accent:#77e2d3; --accent-2:#a7f8e9; --accent-dim:#133433;
+  --accent-glow:rgba(119,226,211,.14); --accent-brd:rgba(119,226,211,.34);
+  --gold:#f2c66a; --gold-dim:#322814;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 32px -16px rgba(0,0,0,.6);
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f6f8fb; --bg2:#eef2f7; --bar:rgba(247,249,252,.82);
+  --surface:#ffffff; --surface-2:#f4f7fb; --surface-3:#eaeff6;
+  --border:#e4e9f0; --border-2:#cdd7e3;
+  --text:#18202d; --muted:#586574; --faint:#8793a3;
+  --accent:#0ba393; --accent-2:#097e71; --accent-dim:#d9f4ef;
+  --accent-glow:rgba(11,163,147,.12); --accent-brd:rgba(11,163,147,.3);
+  --gold:#bf8a1c; --gold-dim:#f6edd4;
+  --shadow:0 1px 2px rgba(16,30,54,.05),0 14px 34px -18px rgba(16,30,54,.2);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{
+  color:var(--text);
+  font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1100px 560px at 82% -8%,var(--accent-glow),transparent 62%),
+    linear-gradient(var(--bg2),var(--bg) 320px) var(--bg);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0);
+}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bar);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--border)}
+.bar{max-width:1250px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:4px}
+.eyebrow{color:var(--accent);font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.24em}
+.brand b{font:700 21px/1.1 ui-serif,Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin-top:5px}
+.searchwrap{position:relative;flex:1 1 240px;min-width:200px;display:flex;align-items:center}
+.searchwrap>svg{position:absolute;left:12px;width:16px;height:16px;color:var(--faint);pointer-events:none}
+#search{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:11px;
+  color:var(--text);font:inherit;padding:11px 40px 11px 36px;transition:.15s}
+#search::placeholder{color:var(--faint)}
+#search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.kbd{position:absolute;right:11px;color:var(--faint);font:600 11px ui-monospace,monospace;
+  border:1px solid var(--border);border-radius:5px;padding:2px 7px;pointer-events:none}
+.clear{position:absolute;right:8px;border:0;background:var(--surface-3);color:var(--muted);
+  width:22px;height:22px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:12px;line-height:1}
+.clear:hover{color:var(--text)}
+.iconbtn{flex:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:.15s}
+.iconbtn:hover{color:var(--accent-2);border-color:var(--accent);background:var(--accent-dim)}
+
+/* ---------- filters ---------- */
+.filters{max-width:1250px;margin:auto;padding:0 24px 14px;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.label{font:600 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font:500 13px inherit;padding:7px 13px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--accent-dim);color:var(--accent-2)}
+.divider{flex-basis:100%;height:0}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font:500 13px/1 inherit;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.chip:hover{color:var(--text);border-color:var(--border-2)}
+.chip[aria-pressed=true]{color:var(--accent-2);background:var(--accent-dim);border-color:var(--accent)}
+.chip .n{font:600 10.5px ui-monospace,monospace;color:var(--faint)}
+.chip[aria-pressed=true] .n{color:var(--accent)}
+
+/* ---------- main ---------- */
+main{max-width:1250px;margin:auto;padding:22px 24px 36px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 12px;
+  font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:baseline}
+.stat b{color:var(--text);font:700 15px ui-monospace,monospace}
+.section{margin-bottom:26px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section h2{display:flex;align-items:center;gap:10px;margin:0 0 13px;
+  font:650 12px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.section h2 .n{color:var(--faint)}
+.section h2::after{content:"";flex:1;height:1px;background:var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,282px),1fr));gap:12px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:15px 16px;display:flex;flex-direction:column;gap:10px;min-height:152px;cursor:pointer;
+  transition:transform .16s,border-color .16s,box-shadow .16s,background .16s}
+.tile:hover{transform:translateY(-3px);border-color:var(--border-2);background:var(--surface-2);box-shadow:var(--shadow)}
+.tile:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.tile.pri::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(var(--accent),var(--accent-2))}
+.thead{display:flex;align-items:flex-start;gap:11px}
+.fav{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:var(--surface-3);border:1px solid var(--border);overflow:hidden}
+.fav-img{width:20px;height:20px;display:block}
+.fav.mono{font:700 15px ui-serif,Georgia,serif;color:#fff;border-color:transparent;background:hsl(var(--h,200) 42% 44%)}
+.ttl{flex:1;min-width:0}
+.ttl a{font:650 15.5px/1.25 inherit;color:var(--text);text-decoration:none;display:inline-flex;gap:5px;align-items:baseline}
+.tile:hover .ttl a{color:var(--accent-2)}
+.ttl .arr{color:var(--faint);font-size:12px;transition:.15s}
+.tile:hover .arr{color:var(--accent)}
+.domain{display:block;font:500 11.5px ui-monospace,monospace;color:var(--faint);margin-top:4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.star{flex:none;border:0;background:transparent;color:var(--faint);font-size:19px;line-height:1;cursor:pointer;
+  width:30px;height:30px;border-radius:8px;transition:.15s}
+.star:hover{color:var(--gold);background:var(--gold-dim)}
+.star.on{color:var(--gold)}
+.star.pop{animation:pop .32s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+.desc{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tfoot{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pri-badge{font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);
+  background:var(--accent-dim);border:1px solid var(--accent-brd);padding:4px 7px;border-radius:6px}
+.cat-tag{font:500 11px inherit;color:var(--faint)}
+.empty{text-align:center;padding:64px 20px;color:var(--muted)}
+.empty .ic{font-size:36px;opacity:.5;margin-bottom:12px}
+footer{max-width:1250px;margin:auto;padding:20px 24px 44px;color:var(--faint);font-size:12px;
+  border-top:1px solid var(--border);line-height:1.75}
+footer .hint{color:var(--muted);margin-bottom:8px}
+footer .hint kbd{background:var(--surface-3);border:1px solid var(--border);border-radius:5px;padding:1px 6px;
+  font:600 11px ui-monospace,monospace;color:var(--text)}
+@media(max-width:560px){.bar,.filters,main,footer{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="bar">
+    <div class="brand"><b>Research Hub</b></div>
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.2-4.2"/></svg>
+      <input id="search" type="search" placeholder="Search sources, subjects or domains…" aria-label="Search sources" autocomplete="off" spellcheck="false">
+      <span class="kbd" id="kbd">/</span>
+      <button class="clear" id="clear" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <button class="iconbtn" id="rand" title="Open a random source" aria-label="Open a random source">🎲</button>
+    <button class="iconbtn" id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+  </div>
+  <div class="filters">
+    <div class="seg" id="modes" role="group" aria-label="View"></div>
+    <span class="label">Sort</span>
+    <div class="seg" id="sorts" role="group" aria-label="Sort"></div>
+    <div class="divider"></div>
+    <div class="chips" id="cats" role="group" aria-label="Categories"></div>
+  </div>
+</div>
+<main>
+  <div class="stats" id="stats"></div>
+  <div id="results" aria-live="polite"></div>
+</main>
+<footer>
+  <div class="hint">Press <kbd>/</kbd> to search · click any card to open · <kbd>🎲</kbd> opens a random source · tap <kbd>☆</kbd> to save a favorite</div>
+  Editorial priorities reflect curation suitability, not academic quality. Verify original research before scripting. External links are curated from our discussions and have not been individually live-tested. Favorites are saved in this browser when local storage is available.
+</footer>
+<script>
+const data=[{"category": "Interdisciplinary", "name": "Quanta Magazine", "url": "https://www.quantamagazine.org/", "desc": "Mathematics, physics, biology and computing", "priority": "1"}, {"category": "Interdisciplinary", "name": "Nautilus", "url": "https://nautil.us/", "desc": "Scientific mysteries and consciousness", "priority": "1"}, {"category": "Philosophy", "name": "Aeon", "url": "https://aeon.co/", "desc": "Existence, identity and human nature", "priority": "1"}, {"category": "Psychology", "name": "Psyche", "url": "https://psyche.co/", "desc": "Psychological mechanisms and self-understanding", "priority": "1"}, {"category": "Interdisciplinary", "name": "Asterisk", "url": "https://asteriskmag.com/", "desc": "Unconventional interdisciplinary essays", "priority": "1"}, {"category": "Interdisciplinary", "name": "MIT Press Reader", "url": "https://thereader.mitpress.mit.edu/", "desc": "Cognitive science, philosophy and technology", "priority": "1"}, {"category": "Interdisciplinary", "name": "Knowable Magazine", "url": "https://knowablemagazine.org/", "desc": "Research-based scientific explanations", "priority": "1"}, {"category": "Interdisciplinary", "name": "Noema", "url": "https://www.noemamag.com/", "desc": "Civilization, intelligence and technology", "priority": "0"}, {"category": "Interdisciplinary", "name": "Big Think", "url": "https://bigthink.com/", "desc": "Accessible science and philosophy", "priority": "0"}, {"category": "Psychology", "name": "PsyPost", "url": "https://www.psypost.org/", "desc": "New psychological experiments", "priority": "1"}, {"category": "Neuroscience", "name": "The Transmitter", "url": "https://www.thetransmitter.org/", "desc": "Neural mechanisms and perception", "priority": "1"}, {"category": "Psychology", "name": "Clearer Thinking", "url": "https://www.clearerthinking.org/post/all-clearer-thinking-articles", "desc": "Belief challenges and rationality", "priority": "1"}, {"category": "Psychology", "name": "Behavioral Scientist", "url": "https://behavioralscientist.org/", "desc": "Decision-making and social psychology", "priority": "1"}, {"category": "Neuroscience", "name": "Neuroscience News", "url": "https://neurosciencenews.com/", "desc": "Brain research and cognition", "priority": "0"}, {"category": "Mathematics", "name": "Futility Closet", "url": "https://www.futilitycloset.com/", "desc": "Forgotten puzzles and curiosities", "priority": "1"}, {"category": "Mathematics", "name": "Quanta Puzzles", "url": "https://www.quantamagazine.org/puzzles/", "desc": "Mathematical challenges", "priority": "1"}, {"category": "Mathematics", "name": "Plus Magazine", "url": "https://plus.maths.org/", "desc": "Unexpected applications of mathematics", "priority": "0"}, {"category": "Mathematics", "name": "MathWorld", "url": "https://mathworld.wolfram.com/", "desc": "Geometry and mathematical phenomena", "priority": "0"}, {"category": "Mathematics", "name": "MathPages", "url": "https://www.mathpages.com/", "desc": "Mathematical and physical reasoning", "priority": "0"}, {"category": "Mathematics", "name": "MacTutor", "url": "https://mathshistory.st-andrews.ac.uk/", "desc": "History of mathematical discoveries", "priority": "0"}, {"category": "Mathematics", "name": "MathURLs", "url": "https://mathurls.com/", "desc": "Mathematics article aggregator", "priority": "0"}, {"category": "Philosophy", "name": "Edge", "url": "https://www.edge.org/", "desc": "Scientific and philosophical perspectives archive", "priority": "1"}, {"category": "Rationality & systems", "name": "Commoncog", "url": "https://commoncog.com/", "desc": "Expertise and complexity", "priority": "1"}, {"category": "Rationality & systems", "name": "LessWrong", "url": "https://www.lesswrong.com/", "desc": "Reasoning and epistemology", "priority": "0"}, {"category": "Philosophy", "name": "The Marginalian", "url": "https://www.themarginalian.org/", "desc": "Meaning and emotional life", "priority": "0"}, {"category": "Interdisciplinary", "name": "3 Quarks Daily", "url": "https://3quarksdaily.com/", "desc": "Intellectual essays", "priority": "0"}, {"category": "Verification", "name": "Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/", "desc": "Scholarly philosophical arguments", "priority": "1"}, {"category": "Rationality & systems", "name": "Works in Progress", "url": "https://worksinprogress.co/", "desc": "Mechanisms of human progress", "priority": "0"}, {"category": "Interdisciplinary", "name": "The Conversation", "url": "https://theconversation.com/", "desc": "Academic research explained", "priority": "0"}, {"category": "Philosophy", "name": "Edge: Cognitive toolkit", "url": "https://www.edge.org/annual-question/what-scientific-concept-would-improve-everybodys-cognitive-toolkit", "desc": "Mental models archive", "priority": "1"}, {"category": "Philosophy", "name": "Edge: Ideas ready for retirement", "url": "https://www.edge.org/annual-question/what-scientific-idea-is-ready-for-retirement", "desc": "Challenge established assumptions", "priority": "1"}, {"category": "Philosophy", "name": "Edge: Concepts worth knowing", "url": "https://www.edge.org/annual-question/what-scientific-term-or%C2%A0concept-ought-to-be-more-widely-known", "desc": "Underexplored scientific concepts", "priority": "1"}, {"category": "Science & discovery", "name": "Phys.org", "url": "https://phys.org/", "desc": "Physics, biology and astronomy", "priority": "0"}, {"category": "Science & discovery", "name": "ScienceDaily", "url": "https://www.sciencedaily.com/", "desc": "New research across disciplines", "priority": "0"}, {"category": "Science & discovery", "name": "Scientific American", "url": "https://www.scientificamerican.com/", "desc": "Scientific discoveries and explanations", "priority": "0"}, {"category": "Science & discovery", "name": "New Scientist", "url": "https://www.newscientist.com/", "desc": "Breakthroughs and phenomena", "priority": "0"}, {"category": "Science & discovery", "name": "Live Science", "url": "https://www.livescience.com/", "desc": "Accessible science news", "priority": "0"}, {"category": "Science & discovery", "name": "ScienceAlert", "url": "https://www.sciencealert.com/", "desc": "Unusual scientific findings", "priority": "0"}, {"category": "Science & discovery", "name": "EurekAlert", "url": "https://www.eurekalert.org/", "desc": "Institutional research announcements", "priority": "0"}, {"category": "Visual explanations", "name": "Bartosz Ciechanowski", "url": "https://ciechanow.ski/", "desc": "Interactive physics and mechanisms", "priority": "1"}, {"category": "Science & discovery", "name": "Damn Interesting", "url": "https://www.damninteresting.com/", "desc": "Forgotten phenomena and discoveries", "priority": "1"}, {"category": "Interdisciplinary", "name": "JSTOR Daily", "url": "https://daily.jstor.org/", "desc": "Academic archive discoveries", "priority": "1"}, {"category": "Science & discovery", "name": "Undark", "url": "https://undark.org/", "desc": "Deep scientific journalism", "priority": "0"}, {"category": "Philosophy", "name": "The Splintered Mind", "url": "https://schwitzsplinters.blogspot.com/", "desc": "Consciousness and moral psychology", "priority": "1"}, {"category": "Philosophy", "name": "New Philosopher", "url": "https://www.newphilosopher.com/", "desc": "Philosophy of everyday experience", "priority": "0"}, {"category": "Philosophy", "name": "The Philosophers’ Magazine", "url": "https://www.philosophersmag.com/", "desc": "Contemporary arguments", "priority": "0"}, {"category": "Philosophy", "name": "Philosophy Now", "url": "https://philosophynow.org/", "desc": "Existence and thought experiments", "priority": "0"}, {"category": "Neuroscience", "name": "The Spike", "url": "https://medium.com/the-spike", "desc": "Neural computation and behaviour", "priority": "1"}, {"category": "Neuroscience", "name": "Neuroscientifically Challenged", "url": "https://neuroscientificallychallenged.com/", "desc": "Brain structures and mechanisms", "priority": "0"}, {"category": "Philosophy", "name": "Daily Nous", "url": "https://dailynous.com/", "desc": "Philosophical research and debates", "priority": "0"}, {"category": "Mathematics", "name": "Mathematical Enchantments", "url": "https://mathenchant.wordpress.com/", "desc": "Surprising relationships and puzzles", "priority": "1"}, {"category": "Mathematics", "name": "John D. Cook", "url": "https://www.johndcook.com/blog/", "desc": "Probability and counterintuitive results", "priority": "0"}, {"category": "Mathematics", "name": "Azimuth", "url": "https://johncarlosbaez.wordpress.com/", "desc": "Mathematics, physics and systems", "priority": "0"}, {"category": "Mathematics", "name": "Annoying Precision", "url": "https://qchu.wordpress.com/", "desc": "Mathematical abstractions", "priority": "0"}, {"category": "Mathematics", "name": "The n-Category Café", "url": "https://golem.ph.utexas.edu/category/", "desc": "Mathematics, logic and physics", "priority": "0"}, {"category": "Visual explanations", "name": "Math with Bad Drawings", "url": "https://mathwithbaddrawings.com/", "desc": "Intuitive visual mathematics", "priority": "0"}, {"category": "Mathematics", "name": "What's New — Terence Tao", "url": "https://terrytao.wordpress.com/", "desc": "Advanced mathematical research", "priority": "0"}, {"category": "Mathematics", "name": "Gowers's Weblog", "url": "https://gowers.wordpress.com/", "desc": "Mathematical reasoning", "priority": "0"}, {"category": "Psychology", "name": "BPS Research Digest", "url": "https://www.bps.org.uk/research-digest", "desc": "Psychological experiments", "priority": "1"}, {"category": "Psychology", "name": "In-Mind Magazine", "url": "https://www.in-mind.org/", "desc": "Researcher-written psychology", "priority": "1"}, {"category": "Neuroscience", "name": "BrainFacts", "url": "https://www.brainfacts.org/", "desc": "Brain mechanisms and perception", "priority": "1"}, {"category": "Psychology", "name": "Association for Psychological Science", "url": "https://www.psychologicalscience.org/", "desc": "Memory, personality and cognition", "priority": "0"}, {"category": "Psychology", "name": "Greater Good Science Center", "url": "https://greatergood.berkeley.edu/", "desc": "Relationships and emotions", "priority": "0"}, {"category": "Psychology", "name": "Noba Project", "url": "https://nobaproject.com/", "desc": "Established psychological concepts", "priority": "0"}, {"category": "Visual explanations", "name": "Explorable Explanations", "url": "https://explorabl.es/", "desc": "Interactive demonstrations", "priority": "1"}, {"category": "Visual explanations", "name": "Nicky Case", "url": "https://ncase.me/", "desc": "Trust, society and game theory", "priority": "1"}, {"category": "Visual explanations", "name": "The Pudding", "url": "https://pudding.cool/", "desc": "Visual essays and hidden patterns", "priority": "1"}, {"category": "Visual explanations", "name": "Wait But Why", "url": "https://waitbutwhy.com/", "desc": "Illustrated intellectual essays", "priority": "0"}, {"category": "Visual explanations", "name": "Seeing Theory", "url": "https://seeing-theory.brown.edu/", "desc": "Visual probability and statistics", "priority": "0"}, {"category": "Visual explanations", "name": "Better Explained", "url": "https://betterexplained.com/", "desc": "Intuitive mathematics", "priority": "0"}, {"category": "Visual explanations", "name": "Cut-the-Knot", "url": "https://www.cut-the-knot.org/", "desc": "Visual proofs and puzzles", "priority": "0"}, {"category": "Humanity & nature", "name": "Sapiens", "url": "https://www.sapiens.org/", "desc": "Anthropology and human evolution", "priority": "0"}, {"category": "Humanity & nature", "name": "Anthropocene Magazine", "url": "https://www.anthropocenemagazine.org/", "desc": "Humanity and nature", "priority": "0"}, {"category": "Rationality & systems", "name": "Understanding Uncertainty", "url": "https://understandinguncertainty.org/", "desc": "Risk and statistics", "priority": "0"}, {"category": "Rationality & systems", "name": "Complexity Explorer", "url": "https://www.complexityexplorer.org/", "desc": "Emergence, chaos and networks", "priority": "0"}, {"category": "Verification", "name": "Google Scholar", "url": "https://scholar.google.com/", "desc": "Find original academic papers", "priority": "1"}, {"category": "Verification", "name": "PubMed", "url": "https://pubmed.ncbi.nlm.nih.gov/", "desc": "Biomedical and psychological research", "priority": "1"}, {"category": "Verification", "name": "Nature", "url": "https://www.nature.com/", "desc": "Primary research and science journalism", "priority": "0"}, {"category": "Verification", "name": "Science", "url": "https://www.science.org/", "desc": "Primary scientific research", "priority": "0"}, {"category": "Verification", "name": "arXiv", "url": "https://arxiv.org/", "desc": "Mathematics, physics and computing preprints", "priority": "0"}, {"category": "Verification", "name": "PsyArXiv", "url": "https://osf.io/preprints/psyarxiv", "desc": "Psychology preprints, not necessarily peer reviewed", "priority": "0"}, {"category": "Verification", "name": "Internet Encyclopedia of Philosophy", "url": "https://iep.utm.edu/", "desc": "Scholarly philosophy reference", "priority": "0"}, {"category": "Communities", "name": "Hacker News", "url": "https://news.ycombinator.com/", "desc": "Technology and intellectual discussions", "priority": "0"}, {"category": "Communities", "name": "Philosophy Stack Exchange", "url": "https://philosophy.stackexchange.com/", "desc": "Philosophical questions and arguments", "priority": "0"}, {"category": "Communities", "name": "r/DepthHub", "url": "https://www.reddit.com/r/DepthHub/top/?t=all", "desc": "Detailed intellectual explanations", "priority": "0"}, {"category": "Communities", "name": "r/askscience", "url": "https://www.reddit.com/r/askscience/top/?t=all", "desc": "Scientific questions", "priority": "0"}, {"category": "Communities", "name": "r/askphilosophy", "url": "https://www.reddit.com/r/askphilosophy/top/?t=all", "desc": "Philosophical thought experiments", "priority": "0"}, {"category": "Communities", "name": "r/cogsci", "url": "https://www.reddit.com/r/cogsci/top/?t=all", "desc": "Cognition and perception", "priority": "0"}, {"category": "Communities", "name": "r/Neuropsychology", "url": "https://www.reddit.com/r/Neuropsychology/top/?t=all", "desc": "Brain and behaviour", "priority": "0"}, {"category": "Communities", "name": "r/AcademicPsychology", "url": "https://www.reddit.com/r/AcademicPsychology/top/?t=all", "desc": "Research discussions", "priority": "0"}, {"category": "Communities", "name": "r/neurophilosophy", "url": "https://www.reddit.com/r/neurophilosophy/top/?t=all", "desc": "Mind and philosophy", "priority": "0"}, {"category": "Communities", "name": "r/PhilosophyofScience", "url": "https://www.reddit.com/r/PhilosophyofScience/top/?t=all", "desc": "Scientific assumptions", "priority": "0"}, {"category": "Communities", "name": "r/math", "url": "https://www.reddit.com/r/math/top/?t=all", "desc": "Mathematical curiosities", "priority": "0"}, {"category": "Communities", "name": "r/AskPhysics", "url": "https://www.reddit.com/r/AskPhysics/top/?t=all", "desc": "Physical phenomena", "priority": "0"}, {"category": "Communities", "name": "r/AskAnthropology", "url": "https://www.reddit.com/r/AskAnthropology/top/?t=all", "desc": "Humanity and culture", "priority": "0"}, {"category": "Communities", "name": "r/dataisbeautiful", "url": "https://www.reddit.com/r/dataisbeautiful/top/?t=all", "desc": "Visualization inspiration", "priority": "0"}, {"category": "Communities", "name": "r/InternetIsBeautiful", "url": "https://www.reddit.com/r/InternetIsBeautiful/top/?t=all", "desc": "Interactive websites", "priority": "0"}, {"category": "Communities", "name": "r/longreads", "url": "https://www.reddit.com/r/longreads/top/?t=all", "desc": "Long-form essays", "priority": "0"}, {"category": "Communities", "name": "r/philosophy", "url": "https://www.reddit.com/r/philosophy/top/?t=all", "desc": "Philosophical discussion", "priority": "0"}, {"category": "Communities", "name": "r/psychology", "url": "https://www.reddit.com/r/psychology/top/?t=all", "desc": "Psychology discussion", "priority": "0"}, {"category": "Communities", "name": "r/neuroscience", "url": "https://www.reddit.com/r/neuroscience/top/?t=all", "desc": "Neuroscience discussion", "priority": "0"}, {"category": "Communities", "name": "r/AskScienceDiscussion", "url": "https://www.reddit.com/r/AskScienceDiscussion/top/?t=all", "desc": "Open science discussion", "priority": "0"}];
+const FAVKEY='research-hub-favorites-v1', PREFKEY='research-hub-prefs-v1';
+let fav=new Set(); try{fav=new Set(JSON.parse(localStorage.getItem(FAVKEY)||localStorage.getItem('thinking-dust-favorites-v1')||'[]'))}catch(e){}
+const prefs=Object.assign({cat:'All',mode:'All sources',sort:'Category',theme:'dark'},
+  (()=>{try{return JSON.parse(localStorage.getItem(PREFKEY)||localStorage.getItem('thinking-dust-prefs-v1')||'{}')}catch(e){return{}}})());
+const saveP=()=>{try{localStorage.setItem(PREFKEY,JSON.stringify(prefs))}catch(e){}};
+const saveF=()=>{try{localStorage.setItem(FAVKEY,JSON.stringify([...fav]))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const hue=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+document.documentElement.dataset.theme=prefs.theme;
+
+const CATS=['All',...[...new Set(data.map(d=>d.category))].sort()];
+const catCount=c=>c==='All'?data.length:data.filter(d=>d.category===c).length;
+
+function seg(id,vals,getv,setv){const box=$(id);box.replaceChildren();
+  vals.forEach(v=>{const b=el('button',null,v);b.setAttribute('aria-pressed',getv()===v);
+    b.onclick=()=>{setv(v);saveP();render()};box.append(b)})}
+function chips(){const box=$('cats');box.replaceChildren();
+  CATS.forEach(c=>{const b=el('button','chip');b.setAttribute('aria-pressed',prefs.cat===c);
+    b.append(el('span',null,c),el('span','n',catCount(c)));
+    b.onclick=()=>{prefs.cat=c;saveP();render()};box.append(b)})}
+
+function favicon(d){const w=el('span','fav');const img=new Image();
+  img.className='fav-img';img.loading='lazy';img.alt='';img.referrerPolicy='no-referrer';
+  img.onerror=()=>{w.classList.add('mono');w.style.setProperty('--h',hue(d.name));w.textContent=d.name[0].toUpperCase()};
+  img.src='https://www.google.com/s2/favicons?domain='+host(d.url)+'&sz=64';
+  w.append(img);return w}
+
+function tile(d){const isf=()=>fav.has(d.url);
+  const t=el('article','tile'+(d.priority==='1'?' pri':''));
+  const head=el('div','thead');
+  const ttl=el('div','ttl');
+  const a=el('a');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';
+  a.append(el('span',null,d.name),el('span','arr','↗'));
+  ttl.append(a,el('span','domain',host(d.url)));
+  const star=el('button','star'+(isf()?' on':''),isf()?'★':'☆');
+  const syncStar=()=>{star.className='star'+(isf()?' on':'');star.textContent=isf()?'★':'☆';
+    star.setAttribute('aria-pressed',isf());star.setAttribute('aria-label',(isf()?'Remove favorite: ':'Add favorite: ')+d.name)};
+  syncStar();
+  star.onclick=e=>{e.stopPropagation();isf()?fav.delete(d.url):fav.add(d.url);saveF();syncStar();
+    star.classList.add('pop');setTimeout(()=>star.classList.remove('pop'),320);
+    if(prefs.mode==='Favorites')render();else stats(filtered())};
+  head.append(favicon(d),ttl,star);
+  t.append(head,el('p','desc',d.desc));
+  const foot=el('div','tfoot');
+  if(d.priority==='1')foot.append(el('span','pri-badge','PRIORITY'));
+  foot.append(el('span','cat-tag',d.category));
+  t.append(foot);
+  t.onclick=e=>{if(e.target.closest('.star')||e.target.closest('a'))return;window.open(d.url,'_blank','noopener')};
+  return t}
+
+function filtered(){const q=$('search').value.trim().toLowerCase();
+  return data.filter(d=>
+    (prefs.cat==='All'||d.category===prefs.cat)&&
+    (prefs.mode!=='Priority'||d.priority==='1')&&
+    (prefs.mode!=='Favorites'||fav.has(d.url))&&
+    (!q||[d.name,d.desc,d.category,host(d.url)].join(' ').toLowerCase().includes(q)))}
+
+function stats(rows){const s=$('stats');s.replaceChildren();
+  const mk=(n,l)=>{const e=el('div','stat');e.append(el('b',null,n),el('span',null,l));return e};
+  s.append(mk(data.length,'sources'),mk(new Set(data.map(d=>d.category)).size,'categories'),
+    mk(fav.size,'favorites'),mk(rows.length,'shown'))}
+
+const byPri=(a,b)=>(+b.priority)-(+a.priority)||a.name.localeCompare(b.name);
+
+function render(){
+  seg('modes',['All sources','Priority','Favorites'],()=>prefs.mode,v=>prefs.mode=v);
+  seg('sorts',['Category','Priority','A–Z'],()=>prefs.sort,v=>prefs.sort=v);
+  chips();
+  const val=$('search').value;$('clear').hidden=!val;$('kbd').hidden=!!val;
+  const rows=filtered();stats(rows);
+  const out=$('results');out.replaceChildren();
+  if(!rows.length){const e=el('div','empty');
+    const none=prefs.mode==='Favorites'&&!fav.size;
+    e.append(el('div','ic',none?'☆':'🔍'),
+      el('p',null,none?'No favorites yet — tap the ☆ on any source to save it here.':'No sources match. Try a different search or filter.'));
+    out.append(e);return}
+  if(prefs.sort==='Category'){
+    for(const c of [...new Set(rows.map(d=>d.category))].sort()){
+      const items=rows.filter(d=>d.category===c).sort(byPri);
+      const sec=el('section','section');const h=el('h2');
+      h.append(el('span',null,c),el('span','n',items.length));
+      const g=el('div','grid');items.forEach(d=>g.append(tile(d)));
+      sec.append(h,g);out.append(sec)}
+  }else{
+    const items=rows.slice().sort(prefs.sort==='A–Z'?(a,b)=>a.name.localeCompare(b.name):byPri);
+    const g=el('div','grid');items.forEach(d=>g.append(tile(d)));out.append(g)}
+}
+
+$('search').addEventListener('input',render);
+$('search').addEventListener('focus',()=>$('kbd').hidden=true);
+$('search').addEventListener('blur',()=>{if(!$('search').value)$('kbd').hidden=false});
+$('clear').onclick=()=>{$('search').value='';render();$('search').focus()};
+$('rand').onclick=()=>{const r=filtered();if(r.length)window.open(r[Math.floor(Math.random()*r.length)].url,'_blank','noopener')};
+$('theme').onclick=()=>{prefs.theme=prefs.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=prefs.theme;saveP()};
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==$('search')){e.preventDefault();$('search').focus()}
+  else if(e.key==='Escape'&&document.activeElement===$('search')){$('search').value='';render();$('search').blur()}});
+render();
+</script>
+</body>
+</html>
